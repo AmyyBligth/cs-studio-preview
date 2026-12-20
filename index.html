@@ -22,7 +22,16 @@
   --hand:'Kalam',cursive; --sans:'Archivo',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip;color-scheme:dark}
+section[id]{scroll-margin-top:64px}
+::selection{background:var(--pen);color:#fff}
+a,button,.opt{touch-action:manipulation;-webkit-tap-highlight-color:rgba(215,38,30,.18)}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:80;background:var(--paper);color:var(--ink);padding:10px 14px;border-radius:8px;font-weight:900}
+.skip:focus{top:12px}
+.h2,.sheet h3,.q-step h3,.headline{text-wrap:balance}
+.num b{font-variant-numeric:tabular-nums}
+.fname{font:700 22px var(--hand);color:var(--pen);transform:rotate(-2deg);transform-origin:left}
 body{background:var(--ink);color:var(--paper);font:400 17px/1.55 var(--sans);overflow-x:clip}
 img{display:block;max-width:100%;height:auto;transform:none!important}
 a{color:inherit}
@@ -146,7 +155,7 @@ section{position:relative}
 .sheet::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:2px;background:rgba(215,38,30,.4)}
 .sheet .holes{position:absolute;left:4px;top:18px;bottom:18px;display:flex;flex-direction:column;justify-content:space-around}
 .sheet .holes i{width:7px;height:7px;border-radius:50%;background:var(--ink)}
-.sheet .tab{position:absolute;right:0;top:22px;background:var(--rule);color:var(--paper);font:900 12px var(--sans);letter-spacing:.08em;padding:8px 12px 8px 14px;border-radius:8px 0 0 8px}
+.sheet .tab{position:absolute;right:0;top:22px;background:var(--rule);color:var(--paper);font:700 16px var(--hand);padding:5px 12px 5px 14px;border-radius:8px 0 0 8px}
 .sheet:nth-child(2) .tab{background:var(--pen)}
 .sheet h3{font:900 clamp(40px,10vw,72px)/.9 var(--sans);letter-spacing:-.04em;margin:8px 0 10px;position:relative;display:inline-block}
 .sheet p{max-width:40ch;color:#3d4147}
@@ -166,6 +175,11 @@ section{position:relative}
 .grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font:700 17px var(--hand);background:linear-gradient(transparent,rgba(0,0,0,.72));transform:translateY(40%);opacity:.0;transition:transform .5s var(--ease),opacity .5s}
 .grid figure:hover figcaption,.grid figure:focus-within figcaption{transform:none;opacity:1}
 .grid figure .x{position:absolute;top:10px;right:10px;width:38px;height:38px}
+.gnote{display:none}
+@media (min-width:760px){.gal .src{display:none}.gnote{display:flex}}
+.gnote{break-inside:avoid;background:var(--paper);color:var(--ink);border-radius:4px;padding:26px 20px;min-height:260px;flex-direction:column;justify-content:space-between;gap:18px;background-image:repeating-linear-gradient(transparent 0 31px,rgba(47,93,138,.22) 31px 32px)}
+.gnote .hand{font-size:clamp(22px,4.6vw,28px);line-height:1.15}
+.gnote a{font-weight:900;text-decoration:none;border-bottom:2px solid var(--pen);align-self:flex-start}
 .gal .src{margin-top:16px;font-size:14px;color:var(--hood)}
 .gal .src a{color:var(--paper)}
 
@@ -206,7 +220,7 @@ section{position:relative}
 .opt.sel{border-color:var(--pen);transform:translateY(-3px);box-shadow:0 10px 22px rgba(215,38,30,.18)}
 .opt .ck{position:absolute;right:14px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;border:2px solid rgba(22,24,27,.25);display:grid;place-items:center}
 .opt.sel .ck{background:var(--pen);border-color:var(--pen);animation:pop .4s var(--ease)}
-.opt.sel .ck::after{content:"✓";color:#fff;font-size:14px;font-weight:900}
+.opt.sel .ck::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
 @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
 .field{display:grid;gap:6px;margin-top:6px}
 .field label{font-size:14px;color:#4a4e55}
@@ -247,7 +261,8 @@ footer{background:var(--paper);color:var(--ink);padding:64px 0 0;overflow:hidden
 .dock .btn{width:100%;justify-content:center;box-shadow:0 14px 30px rgba(0,0,0,.4)}
 
 @media (min-width:760px){
-  .tabs{grid-template-columns:1fr 1fr}
+  .tabs{grid-template-columns:1fr 1fr;align-items:start}
+  .sheet:nth-child(2){margin-top:64px;rotate:1.2deg}
   .grid{columns:3;column-gap:16px}
   .grid figure{margin-bottom:16px}
   .grid figure:nth-child(3n+2){margin-top:46px}
@@ -271,6 +286,7 @@ footer{background:var(--paper);color:var(--ink);padding:64px 0 0;overflow:hidden
 </style>
 </head>
 <body>
+<a class="skip" href="#lista">Pular para a lista de horários</a>
 <div id="prog"></div>
 
 <header id="top">
@@ -288,7 +304,7 @@ footer{background:var(--paper);color:var(--ink);padding:64px 0 0;overflow:hidden
   <div class="wrap hero-grid">
     <div>
       <span class="kicker"><i></i>Estética automotiva · Governador Valadares, MG</span>
-      <h1 class="name" aria-label="CS Studio">
+      <h1 class="name" aria-label="CS Studio" translate="no">
         <span class="row" aria-hidden="true"><span class="ch" style="--i:0">C</span><span class="ch" style="--i:1">S</span></span>
         <span class="row out" aria-hidden="true"><span class="ch" style="--i:2">S</span><span class="ch" style="--i:3">t</span><span class="ch" style="--i:4">u</span><span class="ch" style="--i:5">d</span><span class="ch" style="--i:6">i</span><span class="ch" style="--i:7">o</span></span>
       </h1>
@@ -328,7 +344,6 @@ footer{background:var(--paper);color:var(--ink);padding:64px 0 0;overflow:hidden
   <div class="wrap">
     <div class="dec-head">
       <div>
-        <span class="eyebrow">a agenda do Cássio</span>
         <h2 class="h2 rv"><span class="mask"><span>Dezembro,</span></span><span class="mask"><span>página por página.</span></span></h2>
       </div>
       <div class="rv" style="--s:1">
@@ -346,19 +361,18 @@ footer{background:var(--paper);color:var(--ink);padding:64px 0 0;overflow:hidden
 
 <section class="svc sec" id="servicos">
   <div class="wrap">
-    <span class="eyebrow">o que entra na agenda</span>
     <h2 class="h2 rv"><span class="mask"><span>Duas páginas.</span></span><span class="mask"><span>Um ofício.</span></span></h2>
     <div class="tabs">
       <article class="sheet rv" style="--s:1">
         <div class="holes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <span class="tab">PÁGINA 01</span>
+        <span class="tab">película</span>
         <h3>PPF</h3>
         <p>Película de proteção de pintura: uma camada transparente aplicada sobre a lataria do carro.</p>
         <div class="lines" aria-hidden="true"><div>carro: ________</div><div>quero entrar na lista ✓</div><div></div></div>
       </article>
       <article class="sheet rv" style="--s:2">
         <div class="holes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <span class="tab">PÁGINA 02</span>
+        <span class="tab">revestimento</span>
         <h3>Vitrificação</h3>
         <p>O ceramic coating: um revestimento aplicado sobre a pintura, feito para o brilho e para a proteção da superfície.</p>
         <div class="lines" aria-hidden="true"><div>carro: ________</div><div>quero entrar na lista ✓</div><div></div></div>
@@ -369,7 +383,6 @@ footer{background:var(--paper);color:var(--ink);padding:64px 0 0;overflow:hidden
 
 <section class="gal sec" id="trabalhos">
   <div class="wrap">
-    <span class="eyebrow">páginas já preenchidas</span>
     <h2 class="h2 rv"><span class="mask"><span>Do jeito que</span></span><span class="mask"><span>sai da agenda.</span></span></h2>
     <div class="grid" id="grid">
       <figure tabindex="0"><img src="assets/g1.webp" width="640" height="1138" loading="lazy" decoding="async" alt="A fachada da CS Studio, em Governador Valadares"><figcaption>a casa</figcaption><svg class="x" viewBox="0 0 40 40" aria-hidden="true"><path class="strike" style="--len:60;--d:0.0s" d="M6 30 C14 24 24 16 34 8"/></svg></figure>
@@ -377,8 +390,10 @@ footer{background:var(--paper);color:var(--ink);padding:64px 0 0;overflow:hidden
       <figure tabindex="0"><img src="assets/g3.webp" width="640" height="1138" loading="lazy" decoding="async" alt="Cássio Santana limpando a roda de uma caminhonete branca"><figcaption>o Cássio, na roda</figcaption><svg class="x" viewBox="0 0 40 40" aria-hidden="true"><path class="strike" style="--len:60;--d:1.4s" d="M6 30 C14 24 24 16 34 8"/></svg></figure>
       <figure tabindex="0"><img src="assets/g4.webp" width="640" height="1136" loading="lazy" decoding="async" alt="Moto Honda CB500X coberta de espuma"><figcaption>CB500X na espuma</figcaption><svg class="x" viewBox="0 0 40 40" aria-hidden="true"><path class="strike" style="--len:60;--d:2.1s" d="M6 30 C14 24 24 16 34 8"/></svg></figure>
       <figure tabindex="0"><img src="assets/g5.webp" width="640" height="780" loading="lazy" decoding="async" alt="Película de PPF sendo aplicada em uma peça black piano"><figcaption>PPF no black piano</figcaption><svg class="x" viewBox="0 0 40 40" aria-hidden="true"><path class="strike" style="--len:60;--d:2.8s" d="M6 30 C14 24 24 16 34 8"/></svg></figure>
+      <figure tabindex="0"><img src="assets/g6.webp" width="640" height="1138" loading="lazy" decoding="async" alt="Cássio Santana aplicando PPF no farol de uma moto Honda CB650R"><figcaption>o Cássio, PPF no farol</figcaption><svg class="x" viewBox="0 0 40 40" aria-hidden="true"><path class="strike" style="--len:60;--d:3.5s" d="M6 30 C14 24 24 16 34 8"/></svg></figure>
+      <div class="gnote"><p class="hand">Cada foto aqui saiu do Instagram da casa.</p><a href="https://www.instagram.com/csstudio_gv/" target="_blank" rel="noopener">ver mais no @csstudio_gv</a></div>
     </div>
-    <p class="src">Fotos do Instagram da CS Studio, <a href="https://www.instagram.com/csstudio_gv/" target="_blank" rel="noopener">@csstudio_gv</a>.</p>
+    <p class="src">Fotos do Instagram da casa: <a href="https://www.instagram.com/csstudio_gv/" target="_blank" rel="noopener">@csstudio_gv</a></p>
   </div>
 </section>
 
@@ -392,7 +407,6 @@ footer{background:var(--paper);color:var(--ink);padding:64px 0 0;overflow:hidden
     </div>
     </div>
     <div>
-      <span class="eyebrow">quem já passou pela agenda</span>
       <div class="nums">
         <div class="num rv" style="--s:1"><b data-count="5.0" data-dec="1">0,0</b><span class="stars" aria-hidden="true">★★★★★</span><span>nota no Google</span></div>
         <div class="num rv" style="--s:2"><b data-count="46">0</b><span>avaliações no Google</span></div>
@@ -403,7 +417,6 @@ footer{background:var(--paper);color:var(--ink);padding:64px 0 0;overflow:hidden
 
 <section class="quiz sec" id="lista">
   <div class="wrap">
-    <span class="eyebrow">a próxima página</span>
     <h2 class="h2 rv"><span class="mask"><span>Ponha seu nome</span></span><span class="mask"><span>na lista.</span></span></h2>
     <div class="q-card rv" style="--s:1">
       <div class="q-top"><span id="q-count">Passo 1 de 3</span><span class="hand" style="color:var(--pen);font-size:18px">próximo horário livre</span></div>
@@ -420,7 +433,7 @@ footer{background:var(--paper);color:var(--ink);padding:64px 0 0;overflow:hidden
 
       <div class="q-step" data-step="2">
         <h3>Qual carro vai ocupar a página?</h3>
-        <div class="field"><label for="carro">Marca, modelo e ano</label><input id="carro" type="text" autocomplete="off" maxlength="60" placeholder="marca e modelo"></div>
+        <div class="field"><label for="carro">Marca, modelo e ano</label><input id="carro" type="text" autocomplete="off" maxlength="60" placeholder="marca e modelo…" name="carro"></div>
       </div>
 
       <div class="q-step" data-step="3">
@@ -429,7 +442,7 @@ footer{background:var(--paper);color:var(--ink);padding:64px 0 0;overflow:hidden
           <button class="opt" type="button" data-v="o primeiro horário que abrir">O primeiro horário que abrir<small>Entro na lista e espero o aviso</small><span class="ck"></span></button>
           <button class="opt" type="button" data-v="tenho uma data em mente e queria ver se encaixa">Tenho uma data em mente<small>Combino com o Cássio pelo WhatsApp</small><span class="ck"></span></button>
         </div>
-        <div class="field" style="margin-top:16px"><label for="nome">Seu nome, para ir na agenda</label><input id="nome" type="text" autocomplete="given-name" maxlength="40" placeholder="seu nome"></div>
+        <div class="field" style="margin-top:16px"><label for="nome">Seu nome, para ir na agenda</label><input id="nome" type="text" autocomplete="given-name" maxlength="40" placeholder="seu nome…" name="nome"></div>
       </div>
 
       <div class="q-nav">
@@ -456,7 +469,7 @@ footer{background:var(--paper);color:var(--ink);padding:64px 0 0;overflow:hidden
 <footer>
   <div class="wrap foot-grid">
     <div>
-      <span class="eyebrow">CS Studio Estética Automotiva</span>
+      <p class="fname" translate="no">CS Studio Estética Automotiva</p>
       <p>PPF e vitrificação em Governador Valadares, MG.</p>
     </div>
     <div><p>WhatsApp do Cássio</p><a href="https://wa.me/5533999439212" target="_blank" rel="noopener">(33) 99943-9212</a></div>
